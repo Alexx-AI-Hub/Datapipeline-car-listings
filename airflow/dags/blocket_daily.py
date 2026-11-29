@@ -6,7 +6,7 @@ from pendulum import datetime  # type: ignore
 
 @dag(
     dag_id="blocket_daily_dag",
-    start_date=datetime(2026, 10, 13, tz="Europe/Stockholm"),
+    start_date=datetime(2026, 11, 28, tz="Europe/Stockholm"),
     schedule="0 15 * * *",  # Daily at 15:00      -->  * * * * * => Min, Hour, Day, Month, Day of Week
     catchup=True,           # Catch up for missed runs
     max_active_runs=1,

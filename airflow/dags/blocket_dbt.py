@@ -5,7 +5,7 @@ from pendulum import datetime, duration  # type: ignore
 
 @dag(
     dag_id="blocket_dbt_dag",
-    start_date=datetime(2026, 10, 13, tz="Europe/Stockholm"),
+    start_date=datetime(2026, 11, 28, tz="Europe/Stockholm"),
     schedule=None,
     max_active_runs=1,
     params={
