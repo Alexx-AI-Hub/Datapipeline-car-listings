@@ -1,5 +1,5 @@
 blocket_cars_pipeline:
-  target: dev
+  target: dev                             # Default target
   outputs:
     dev:
       type: duckdb
@@ -11,6 +11,13 @@ blocket_cars_pipeline:
     lint:           # Linter to get correct syntax for dbt
       type: duckdb
       path: datawarehouse/dwh.duckdb
+      threads: 1
+      extensions:
+        - spatial
+    
+    ci:
+      type: duckdb
+      path: ':memory:'
       threads: 1
       extensions:
         - spatial

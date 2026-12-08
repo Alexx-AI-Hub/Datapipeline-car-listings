@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+
+cd "$(git rev-parse --show-toplevel)/dbt/blocket_cars_pipeline"
+
+exec ../../.venv/Scripts/dbt.exe build \
+  --profiles-dir . \
+  --target ci \
+  --vars "batch_date: '2026-10-15'"

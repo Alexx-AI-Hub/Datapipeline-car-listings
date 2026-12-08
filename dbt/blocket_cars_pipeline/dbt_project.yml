@@ -35,3 +35,23 @@ models:
 
 # Define resuable global variables
 vars: {}
+
+
+on-run-start:
+  - |
+    {% if target.name == 'ci' %}
+      CREATE SCHEMA IF NOT EXISTS reference;
+      CREATE TABLE IF NOT EXISTS reference.region_geo_boundaries AS
+      SELECT LANSKOD AS county_code, geom
+      FROM ST_Read('../../reference/counties_2026.geojson');
+      
+      {% if var('batch_date', none) is none %}
+        ATTACH '../../datawarehouse/dwh.duckdb' AS warehouse (READ_ONLY);
+        CREATE SCHEMA IF NOT EXISTS memory.raw;
+        CREATE TABLE memory.raw.blocket_car_listings AS
+        SELECT * FROM warehouse.raw.blocket_car_listings;
+        DETACH warehouse;
+      {% endif %}
+
+
+    {% endif %}
