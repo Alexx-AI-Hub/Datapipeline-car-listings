@@ -43,3 +43,18 @@ models:
         config:
           severity: warn
           store_failures: true
+
+unit_tests:
+  - name: int_test_price_change
+    model: int_blocket_car_listing_versions
+    given:
+      - input: ref('stg_blocket_car_listings')
+        rows:
+          - {listing_id: "A", uploaded_at: "2026-10-14 08:00:00", source_file: "batch_a", price: 100000}
+          - {listing_id: "A", uploaded_at: "2026-10-14 08:00:00", source_file: "batch_b", price: 90000}
+          - {listing_id: "B", uploaded_at: "2026-10-14 08:00:00", source_file: "batch_b", price: 50000}
+    expect:
+      rows:
+        - {listing_id: "A", source_file: "batch_a", previous_price: null, price_change: null, price_change_pct: null}
+        - {listing_id: "A", source_file: "batch_b", previous_price: 100000, price_change: -10000, price_change_pct: -10}
+        - {listing_id: "B", source_file: "batch_b", previous_price: null, price_change: null, price_change_pct: null}

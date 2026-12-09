@@ -114,3 +114,28 @@ models:
 
   - name: longitude
     description: Longitude observed for this listing version; may be missing.
+
+
+
+- name: fact_listing_latest
+  columns:
+    - name: listing_id
+      data_tests:
+        - not_null
+        - unique
+
+
+unit_tests:
+  - name: test_latest_listing
+    model: fact_listing_latest
+    given:
+      - input: ref('fact_listing_versions')
+        rows:
+          - {listing_id: "A", uploaded_at: "2026-10-14 08:00:00", source_file: "blocket_cars_2026_10_14.jsonl.gz"}
+          - {listing_id: "A", uploaded_at: "2026-10-14 08:00:00", source_file: "blocket_cars_2026_10_15.jsonl.gz"}
+          - {listing_id: "A", uploaded_at: "2026-10-13 08:01:00", source_file: "blocket_cars_2026_10_16.jsonl.gz"}
+          - {listing_id: "B", uploaded_at: "2026-10-14 10:30:00", source_file: "blocket_cars_2026_10_14.jsonl.gz"}
+    expect:
+      rows:
+        - {listing_id: "A", uploaded_at: "2026-10-14 08:00:00", source_file: "blocket_cars_2026_10_15.jsonl.gz"}
+        - {listing_id: "B", uploaded_at: "2026-10-14 10:30:00", source_file: "blocket_cars_2026_10_14.jsonl.gz"}

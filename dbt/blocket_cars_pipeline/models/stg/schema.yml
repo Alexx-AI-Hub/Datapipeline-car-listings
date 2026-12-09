@@ -163,3 +163,17 @@ models:
     - dbt_utils.not_empty_string:
         config:
           severity: warn
+
+unit_tests:
+  - name: stg_deduplicates_within_source_file
+    model: stg_blocket_car_listings
+    given:
+      - input: ref('raw_blocket_car_listings')
+        rows:
+          - {ad_id: "123", timestamp: 1700000000000, source_file: "batch_a"}
+          - {ad_id: "123", timestamp: 1700000000000, source_file: "batch_a"}
+          - {ad_id: "123", timestamp: 1700000000000, source_file: "batch_b"}
+    expect:
+      rows:
+        - {listing_id: "123", source_file: "batch_a"}
+        - {listing_id: "123", source_file: "batch_b"}
