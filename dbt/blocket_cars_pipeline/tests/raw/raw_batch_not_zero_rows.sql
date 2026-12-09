@@ -2,8 +2,8 @@
 
 
 {% set batch = raw_batch_test_context() %}
-{% set raw_data_path = var('raw_data_path', '../../Data') | replace('\\', '/') %}
-
+{% set raw_data_path = var('raw_data_path', '../../Data')
+    | replace('\\', '/') %}
 
 SELECT
     '{{ batch.filename }}' AS source_file,

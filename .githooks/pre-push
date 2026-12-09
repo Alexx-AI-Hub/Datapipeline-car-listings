@@ -1,9 +1,15 @@
 #!/bin/sh
 set -e
 
-cd "$(git rev-parse --show-toplevel)/dbt/blocket_cars_pipeline"
+cd "$(git rev-parse --show-toplevel)" 
+. ./.venv/Scripts/activate
 
-exec ../../.venv/Scripts/dbt.exe build \
-  --profiles-dir . \
+sqlfluff lint \
+    dbt/blocket_cars_pipeline/models \
+    dbt/blocket_cars_pipeline/tests
+
+
+cd dbt/blocket_cars_pipeline
+dbt build \
   --target ci \
   --vars "batch_date: '2026-10-15'"

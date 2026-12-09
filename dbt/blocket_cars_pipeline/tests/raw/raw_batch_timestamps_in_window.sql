@@ -38,6 +38,9 @@ SELECT
 FROM batch_quality
 WHERE missing_timestamps > 0
 UNION ALL
-SELECT '{{ batch.filename }}', 'timestamp_outside_window', outside_window
+SELECT
+    '{{ batch.filename }}' AS source_file,
+    'timestamp_outside_window' AS failure_reason,
+    outside_window AS affected_rows
 FROM batch_quality
 WHERE outside_window > 0

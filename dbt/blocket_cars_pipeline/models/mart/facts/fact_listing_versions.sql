@@ -49,15 +49,18 @@ LEFT JOIN {{ ref('dim_car') }} AS c
         AND i.model_year IS NOT DISTINCT FROM c.model_year
         AND i.transmission IS NOT DISTINCT FROM c.transmission
         AND i.fuel_type IS NOT DISTINCT FROM c.fuel_type
-        AND i.registration_class_name IS NOT DISTINCT FROM c.registration_class_name
+        AND i.registration_class_name
+        IS NOT DISTINCT FROM c.registration_class_name
 
 LEFT JOIN {{ ref('dim_seller') }} AS se
     ON
         i.org_id IS NOT DISTINCT FROM se.org_id
-        AND i.seller_organisation_name IS NOT DISTINCT FROM se.seller_organisation_name
+        AND i.seller_organisation_name
+        IS NOT DISTINCT FROM se.seller_organisation_name
         AND i.seller_type IS NOT DISTINCT FROM se.seller_type
         AND i.dealer_group_id IS NOT DISTINCT FROM se.dealer_group_id
-        AND i.association_memberships IS NOT DISTINCT FROM se.association_memberships
+        AND i.association_memberships
+        IS NOT DISTINCT FROM se.association_memberships
 
 LEFT JOIN {{ ref('dim_location') }} AS l
     ON
