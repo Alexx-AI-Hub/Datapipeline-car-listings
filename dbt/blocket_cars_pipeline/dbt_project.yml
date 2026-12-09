@@ -36,7 +36,8 @@ models:
 # Define resuable global variables
 vars: {}
 
-
+# If: target is ci then create region boundaries in temp Mem.
+# If: No batch
 on-run-start:
   - |
     {% if target.name == 'ci' %}
@@ -45,11 +46,13 @@ on-run-start:
       SELECT LANSKOD AS county_code, geom
       FROM ST_Read('../../reference/counties_2026.geojson');
       
-      {% if var('batch_date', none) is none %}
+      {% if execute and 'model.blocket_cars_pipeline.raw_blocket_car_listings' not in selected_resources %}
         ATTACH '../../datawarehouse/dwh.duckdb' AS warehouse (READ_ONLY);
-        CREATE SCHEMA IF NOT EXISTS memory.raw;
-        CREATE TABLE memory.raw.blocket_car_listings AS
-        SELECT * FROM warehouse.raw.blocket_car_listings;
+          CREATE SCHEMA IF NOT EXISTS memory.raw;
+
+          CREATE TABLE memory.raw.blocket_car_listings AS
+          SELECT *
+          FROM warehouse.raw.blocket_car_listings
         DETACH warehouse;
       {% endif %}
 
